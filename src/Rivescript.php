@@ -87,8 +87,8 @@ class Rivescript extends ContentLoader
 
         include __DIR__ . '/bootstrap.php';
 
-        synapse()->brain->setMaster($this);
-        synapse()->rivescript = $this;
+        \Axiom\Rivescript\Support\Runtime::synapse()->brain->setMaster($this);
+        \Axiom\Rivescript\Support\Runtime::synapse()->rivescript = $this;
 
         $this->registerTags();
     }
@@ -100,7 +100,7 @@ class Rivescript extends ContentLoader
      */
     private function registerTags(): void
     {
-        synapse()->tags->each(
+        \Axiom\Rivescript\Support\Runtime::synapse()->tags->each(
             function ($tag) {
                 $class = "\\Axiom\\Rivescript\\Cortex\\Tags\\$tag";
                 $tagInstance = new $class();
@@ -108,10 +108,10 @@ class Rivescript extends ContentLoader
                 $tagInfo = $tagInstance->getTagName();
                 if (is_array($tagInfo)) {
                     foreach ($tagInfo as $tagName) {
-                        synapse()->memory->tags()->put($tagName, $tagInstance);
+                        \Axiom\Rivescript\Support\Runtime::synapse()->memory->tags()->put($tagName, $tagInstance);
                     }
                 } else {
-                    synapse()->memory->tags()->put($tagInfo, $tagInstance);
+                    \Axiom\Rivescript\Support\Runtime::synapse()->memory->tags()->put($tagInfo, $tagInstance);
                 }
             }
         );
@@ -168,8 +168,8 @@ class Rivescript extends ContentLoader
      */
     private function processInformation(): void
     {
-        synapse()->memory->local()->put('concat', 'none');
-        synapse()->brain->teach($this->getStream());
+        \Axiom\Rivescript\Support\Runtime::synapse()->memory->local()->put('concat', 'none');
+        \Axiom\Rivescript\Support\Runtime::synapse()->brain->teach($this->getStream());
     }
 
     /**
@@ -183,7 +183,7 @@ class Rivescript extends ContentLoader
      */
     public function setUservar(string $user, string $name, string $value): void
     {
-        synapse()->memory->user($user)->put($name, $value);
+        \Axiom\Rivescript\Support\Runtime::synapse()->memory->user($user)->put($name, $value);
     }
 
     /**
@@ -196,7 +196,7 @@ class Rivescript extends ContentLoader
      */
     public function getUservar(string $user, string $name)
     {
-        return synapse()->memory->user($user)->get($name);
+        return \Axiom\Rivescript\Support\Runtime::synapse()->memory->user($user)->get($name);
     }
 
     /**
@@ -283,7 +283,7 @@ class Rivescript extends ContentLoader
      */
     public function enableDebugMode(bool $enabled = true): void
     {
-        synapse()->memory->global()->put('debug', true);
+        \Axiom\Rivescript\Support\Runtime::synapse()->memory->global()->put('debug', true);
     }
 
     /**
@@ -295,18 +295,18 @@ class Rivescript extends ContentLoader
      *
      * @return string
      */
-    public function reply(string $msg, string $user = 'local-user', string $scope = null): string
+    public function reply(string $msg, string $user = 'local-user', ?string $scope = null): string
     {
 
         // FIXME: Must be $user, $message, Sscope
         //    $msg = $this->stripNasties($msg, "");
-        synapse()->rivescript->say("Asked to reply to :user :msg", ['user' => $user, 'msg' => $msg]);
+        \Axiom\Rivescript\Support\Runtime::synapse()->rivescript->say("Asked to reply to :user :msg", ['user' => $user, 'msg' => $msg]);
 
 
         $input = new Input($msg, $user);
         $output = new Output();
 
-        synapse()->input = $input;
+        \Axiom\Rivescript\Support\Runtime::synapse()->input = $input;
 
         $output = $output->process();
 
@@ -314,8 +314,8 @@ class Rivescript extends ContentLoader
             $output = $this->errors['replyNotMatched'];
         }
 
-        synapse()->memory->inputs()->push($msg);
-        synapse()->memory->replies()->push($output);
+        \Axiom\Rivescript\Support\Runtime::synapse()->memory->inputs()->push($msg);
+        \Axiom\Rivescript\Support\Runtime::synapse()->memory->replies()->push($output);
 
         return $output;
     }

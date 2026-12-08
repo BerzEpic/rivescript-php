@@ -59,13 +59,13 @@ class Bot extends Tag
 
         if ($this->hasMatches($source)) {
             $matches = $this->getMatches($source);
-            $variables = synapse()->memory->variables();
+            $variables = \Axiom\Rivescript\Support\Runtime::synapse()->memory->variables();
 
             foreach ($matches as $match) {
                 if (count($match) === 4) {
                     $source = str_replace($match[0], $variables[$match[3]] ?? "undefined", $source);
                 } elseif (count($match) === 3) {
-                    synapse()->memory->variables()->put($match[1], $match[2]);
+                    \Axiom\Rivescript\Support\Runtime::synapse()->memory->variables()->put($match[1], $match[2]);
                     $source = str_replace($match[0], '', $source);
                 }
             }

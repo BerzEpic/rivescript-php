@@ -49,7 +49,7 @@ class VariablePerson implements Command
                 $key = trim($key);
                 $value = trim($value);
 
-                synapse()->memory->person()->put($key, $value);
+                \Axiom\Rivescript\Support\Runtime::synapse()->memory->person()->put($key, $value);
             }
         }
     }

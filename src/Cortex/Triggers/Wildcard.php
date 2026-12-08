@@ -62,7 +62,7 @@ class Wildcard extends Trigger
 
                 $wildcards = Collection::make($wildcards)->flatten()->all();
 
-                synapse()->memory->shortTerm()->put("wildcards", $wildcards);
+                \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->put("wildcards", $wildcards);
 
                 return true;
             }

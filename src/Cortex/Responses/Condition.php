@@ -39,7 +39,7 @@ class Condition extends Response implements ResponseContract
     public function parse()
     {
         if ($this->responseQueueItem()->getCommand() === '*') {
-            foreach (synapse()->conditions as $class) {
+            foreach (\Axiom\Rivescript\Support\Runtime::synapse()->conditions as $class) {
                 $class = "\\Axiom\\Rivescript\\Cortex\\Conditions\\{$class}";
                 $instance = new $class();
 

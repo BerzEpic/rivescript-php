@@ -50,7 +50,7 @@ class VariableSubstitute implements Command
                 $key = '/\b' . preg_quote($key, '/') . '\b/'; // Convert the "key" to a regular expression ready format
                 $value = trim($value);
 
-                synapse()->memory->substitute()->put($key, $value);
+                \Axiom\Rivescript\Support\Runtime::synapse()->memory->substitute()->put($key, $value);
             }
         }
     }

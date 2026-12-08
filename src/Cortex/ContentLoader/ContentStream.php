@@ -33,6 +33,9 @@ namespace Axiom\Rivescript\Cortex\ContentLoader;
  */
 class ContentStream
 {
+    /** @var resource|null Stream context set by PHP for stream wrappers. */
+    public $context;
+
     /**
      * The cursor position inside the stream.
      *

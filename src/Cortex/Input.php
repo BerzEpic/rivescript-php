@@ -100,12 +100,12 @@ class Input
      */
     protected function cleanOriginalSource(): void
     {
-        $patterns = synapse()->memory->substitute()->keys()->all();
-        $replacements = synapse()->memory->substitute()->values()->all();
+        $patterns = \Axiom\Rivescript\Support\Runtime::synapse()->memory->substitute()->keys()->all();
+        $replacements = \Axiom\Rivescript\Support\Runtime::synapse()->memory->substitute()->values()->all();
 
         $this->source = mb_strtolower($this->original);
         $this->source = preg_replace($patterns, $replacements, $this->source);
         $this->source = preg_replace('/[^\pL\d\s]+/u', '', $this->source);
-        $this->source = remove_whitespace($this->source);
+        $this->source = \Axiom\Rivescript\Support\Runtime::removeWhitespace($this->source);
     }
 }

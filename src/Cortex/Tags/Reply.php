@@ -58,7 +58,7 @@ class Reply extends Tag
         }
 
         if ($this->hasMatches($source)) {
-            $replies = array_values(synapse()->memory->replies()->all());
+            $replies = array_values(\Axiom\Rivescript\Support\Runtime::synapse()->memory->replies()->all());
 
             $tags = [
                 "<reply>" => 0,

@@ -58,7 +58,7 @@ class Ok extends Tag
         }
 
         if ($this->hasMatches($source)) {
-            $begin = synapse()->brain->topic("__begin__");
+            $begin = \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic("__begin__");
             if ($begin) {
                 $begin->setOk(true);
             }

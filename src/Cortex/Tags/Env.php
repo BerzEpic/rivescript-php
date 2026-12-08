@@ -59,13 +59,13 @@ class Env extends Tag
 
         if ($this->hasMatches($source)) {
             $matches = $this->getMatches($source);
-            $variables = synapse()->memory->global();
+            $variables = \Axiom\Rivescript\Support\Runtime::synapse()->memory->global();
 
             foreach ($matches as $match) {
                 if (count($match) === 4) {
                     $source = str_replace($match[0], $variables[$match[3]] ?? "undefined", $source);
                 } elseif (count($match) === 3) {
-                    synapse()->memory->global()->put($match[1], $match[2]);
+                    \Axiom\Rivescript\Support\Runtime::synapse()->memory->global()->put($match[1], $match[2]);
                     $source = str_replace($match[0], '', $source);
                 }
             }

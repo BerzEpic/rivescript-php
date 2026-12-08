@@ -56,14 +56,14 @@ class Output
      */
     public function process(): string
     {
-        $triggers = $x = synapse()->brain->topic()->triggers();
-        $begin = synapse()->brain->topic("__begin__");
+        $triggers = $x = \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic()->triggers();
+        $begin = \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic("__begin__");
 
         $this->output = "";
 
 
         if ($begin) {
-            synapse()->rivescript->say("Begin label found. Starting processing.");
+            \Axiom\Rivescript\Support\Runtime::synapse()->rivescript->say("Begin label found. Starting processing.");
 
             $request = $begin->triggers()->get("request");
 
@@ -77,7 +77,7 @@ class Output
                 /**
                  * Update the triggers after running the begin request.
                  */
-                $triggers = synapse()->brain->topic()->triggers();
+                $triggers = \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic()->triggers();
             }
         }
 
@@ -100,16 +100,16 @@ class Output
      */
     protected function searchTriggers(string $trigger): void
     {
-        synapse()->triggers->each(
+        \Axiom\Rivescript\Support\Runtime::synapse()->triggers->each(
             function ($class) use ($trigger) {
                 $triggerClass = "\\Axiom\\Rivescript\\Cortex\\Triggers\\$class";
-                $triggerInstance = new $triggerClass(synapse()->input);
+                $triggerInstance = new $triggerClass(\Axiom\Rivescript\Support\Runtime::synapse()->input);
 
-                $found = $triggerInstance->parse($trigger, synapse()->input);
+                $found = $triggerInstance->parse($trigger, \Axiom\Rivescript\Support\Runtime::synapse()->input);
 
                 if ($found === true) {
-                    synapse()->rivescript->say("Found trigger {$trigger} van {$triggerClass}...");
-                    synapse()->memory->shortTerm()->put('trigger', $trigger);
+                    \Axiom\Rivescript\Support\Runtime::synapse()->rivescript->say("Found trigger {$trigger} van {$triggerClass}...");
+                    \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->put('trigger', $trigger);
                     $this->output .= $this->getResponse($trigger);
                     return false;
                 }
@@ -127,13 +127,13 @@ class Output
     protected function getResponse(string $trigger): string
     {
 
-        $topic = synapse()->memory->shortTerm()->get('topic') ?? 'random';
-        $originalTrigger = synapse()->brain->topic($topic)->triggers()->get($trigger);
+        $topic = \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get('topic') ?? 'random';
+        $originalTrigger = \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic($topic)->triggers()->get($trigger);
 
 
         // FIXME: Temp fix for rsts
 //        if (isset($originalTrigger['responses']) === false) {
-//            synapse()->rivescript->say("No response found.");
+//            \Axiom\Rivescript\Support\Runtime::synapse()->rivescript->say("No response found.");
 //            $this->output = false;
 //            return $this->output;
 //        }
@@ -149,33 +149,33 @@ class Output
          * It could be possible that tags have altered the trigger.
          * If so evaluate possible changes.
          */
-        $processedTrigger = synapse()->brain->topic()->triggers()->get($trigger, null);
-        $processedTopic = synapse()->memory->shortTerm()->get('topic') ?? 'random';
+        $processedTrigger = \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic()->triggers()->get($trigger, null);
+        $processedTopic = \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get('topic') ?? 'random';
 
-        synapse()->rivescript->say("Topic {$topic} vs {$processedTopic}");
+        \Axiom\Rivescript\Support\Runtime::synapse()->rivescript->say("Topic {$topic} vs {$processedTopic}");
         if ($topic !== $processedTopic) {
-            synapse()->rivescript->say("topic changed from :old to :new.", [
+            \Axiom\Rivescript\Support\Runtime::synapse()->rivescript->say("topic changed from :old to :new.", [
                 "old" => $topic,
-                "new" => synapse()->memory->shortTerm()->get('topic'),
+                "new" => \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get('topic'),
 
             ]);
             //    $this->output = false;
-//               return $this->getResponse( synapse()->input->source());
+//               return $this->getResponse( \Axiom\Rivescript\Support\Runtime::synapse()->input->source());
         }
 
         if (isset($processedTrigger['redirect'])) {
-            $target = synapse()->brain->topic()->triggers()->get($processedTrigger['redirect']);
+            $target = \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic()->triggers()->get($processedTrigger['redirect']);
 
 
             if ($target === null) {
-                synapse()->rivescript->warn("topic :new was not found. Restoring topic :old", [
+                \Axiom\Rivescript\Support\Runtime::synapse()->rivescript->warn("topic :new was not found. Restoring topic :old", [
                     "new" => $processedTrigger['redirect'],
-                    "old" => synapse()->memory->shortTerm()->get('topic'),
+                    "old" => \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get('topic'),
                 ]);
 
                 $input = new Input($processedTrigger["redirect"], "local-user");
-           //     synapse()->input = $input;
-                synapse()->memory->shortTerm()->put("topic", $topic);
+           //     \Axiom\Rivescript\Support\Runtime::synapse()->input = $input;
+                \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->put("topic", $topic);
 
                 return $this->getResponse("*");
                 return  $this->output;
@@ -187,14 +187,14 @@ class Output
              * user input changes from the line that triggered "Trigger A" to
              * be "Trigger A" as the user input.
              */
-            synapse()->rivescript->say("Trigger :trigger caused a redirect to :redirect.", [
+            \Axiom\Rivescript\Support\Runtime::synapse()->rivescript->say("Trigger :trigger caused a redirect to :redirect.", [
                 'trigger' => $trigger,
                 'redirect' => $processedTrigger['redirect'],
             ]);
 
             $input = new Input($processedTrigger['redirect'], 0);
             $this->input = $input;
-            synapse()->input = new Input($processedTrigger['redirect'], 0);
+            \Axiom\Rivescript\Support\Runtime::synapse()->input = new Input($processedTrigger['redirect'], 0);
 
             $output .= $this->getResponse($processedTrigger['redirect']);
         }
@@ -211,12 +211,12 @@ class Output
      */
     protected function parseResponse(string $response): string
     {
-        synapse()->tags->each(
+        \Axiom\Rivescript\Support\Runtime::synapse()->tags->each(
             function ($tag) use (&$response) {
                 $class = "\\Axiom\\Rivescript\\Cortex\\Tags\\$tag";
                 $tagClass = new $class();
 
-                $response = $tagClass->parse($response, synapse()->input);
+                $response = $tagClass->parse($response, \Axiom\Rivescript\Support\Runtime::synapse()->input);
             }
         );
 

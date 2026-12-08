@@ -68,7 +68,7 @@ class ResponseQueue extends Collection
         $this->responses = new Collection([]);
         $this->trigger = $trigger;
 
-        $this->options = synapse()->memory->local()->all();
+        $this->options = \Axiom\Rivescript\Support\Runtime::synapse()->memory->local()->all();
     }
 
     /**
@@ -112,7 +112,7 @@ class ResponseQueue extends Collection
     private function validateResponse(string $response, ResponseQueueItem $item)
     {
         $response = $this->parseTags($response);
-        $responses = synapse()->responses;
+        $responses = \Axiom\Rivescript\Support\Runtime::synapse()->responses;
 
         foreach ($responses as $class) {
             if (class_exists("\\Axiom\\Rivescript\\Cortex\\Responses\\{$class}")) {

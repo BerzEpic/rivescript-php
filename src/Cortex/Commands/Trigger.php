@@ -41,19 +41,27 @@ class Trigger implements Command
     public function parse(Node $node): void
     {
         if ($node->command() === '+') {
-            $topic = synapse()->memory->shortTerm()->get('topic') ?: 'random';
-            $topic = synapse()->brain->topic($topic);
-            $type = $this->determineTriggerType($node->value());
+            // MAXBOT_WEIGHTED_TRIGGERS: strip {weight=N} and keep it for sorting.
+            $trigger = $node->value();
+            $weight = 0;
+            if (preg_match('/\{weight=(\d+)\}/i', $trigger, $weightMatch) === 1) {
+                $weight = (int) $weightMatch[1];
+                $trigger = trim((string) preg_replace('/\s*\{weight=\d+\}\s*/i', ' ', $trigger));
+            }
+            $topic = \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get('topic') ?: 'random';
+            $topic = \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic($topic);
+            $type = $this->determineTriggerType($trigger);
 
             $data = [
                 'type' => $type,
-                'responses' => new ResponseQueue($node->value()),
+                'responses' => new ResponseQueue($trigger),
+                'weight' => $weight,
             ];
 
-            $topic->triggers->put($node->value(), $data);
+            $topic->triggers->put($trigger, $data);
             $topic->triggers = $topic->sortTriggers($topic->triggers());
 
-            synapse()->memory->shortTerm()->put('trigger', $node->value());
+            \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->put('trigger', $trigger);
         }
     }
 

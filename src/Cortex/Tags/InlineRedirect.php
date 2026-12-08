@@ -59,7 +59,7 @@ class InlineRedirect extends Tag
 
         if ($this->hasMatches($source)) {
             $matches = $this->getMatches($source)[0];
-            $wildcards = synapse()->memory->shortTerm()->get("wildcards");
+            $wildcards = \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get("wildcards");
 
             $trigger = null;
             $target = null;
@@ -68,31 +68,31 @@ class InlineRedirect extends Tag
             if ($matches[0] === "<@>" && is_array($wildcards) === true && count($wildcards) > 0) {
                 $target = $wildcards[0];
 
-                $key = trim(synapse()->memory->shortTerm()->get("trigger"));
-                $trigger = synapse()->brain->topic()->triggers()->get($key);
+                $key = trim(\Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get("trigger"));
+                $trigger = \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic()->triggers()->get($key);
             } elseif ($matches[1] === '{') {
                 $target = trim($matches[2]);
 
-                $key = trim(synapse()->memory->shortTerm()->get("trigger"));
-                $trigger = synapse()->brain->topic()->triggers()->get($key);
+                $key = trim(\Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get("trigger"));
+                $trigger = \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic()->triggers()->get($key);
             }
 
-            $topic = synapse()->memory->shortTerm()->get("topic");
+            $topic = \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get("topic");
 
             if (is_null($trigger) === false && is_null($key) === false && is_null($target) === false) {
-                $topic = synapse()->memory->shortTerm()->get("topic") ?: "random";
+                $topic = \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get("topic") ?: "random";
                 $trigger["redirect"] = $target;
 
 
-                synapse()->brain->topic($topic)->triggers()->put($key, $trigger);
+                \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic($topic)->triggers()->put($key, $trigger);
                 $source = str_replace($matches[0], '', $source);
             } elseif (is_null($trigger) === true) {
-                $topic = synapse()->memory->shortTerm()->get("topic") ?: "random";
-                $trigger = synapse()->brain->topic($topic)->triggers()->get($key);
+                $topic = \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get("topic") ?: "random";
+                $trigger = \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic($topic)->triggers()->get($key);
 
                 $trigger["redirect"] = $target;
 
-                synapse()->brain->topic($topic)->triggers()->put($key, $trigger);
+                \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic($topic)->triggers()->put($key, $trigger);
                 $source = str_replace($matches[0], '', $source);
             } else {
                 // Empty for now

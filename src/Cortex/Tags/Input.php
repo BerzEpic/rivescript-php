@@ -58,7 +58,7 @@ class Input extends Tag
         }
 
         if ($this->hasMatches($source)) {
-            $inputs = array_values(synapse()->memory->inputs()->all());
+            $inputs = array_values(\Axiom\Rivescript\Support\Runtime::synapse()->memory->inputs()->all());
 
             $tags = [
                 "<input>" => 0,

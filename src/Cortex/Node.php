@@ -91,7 +91,7 @@ class Node
      */
     public function __construct(string $source, int $number)
     {
-        $this->source = remove_whitespace($source);
+        $this->source = \Axiom\Rivescript\Support\Runtime::removeWhitespace($source);
         $this->number = $number;
 
         $this->determineEmpty();
@@ -193,17 +193,17 @@ class Node
      */
     protected function determineComment(): void
     {
-        if (starts_with($this->source, '//')) {
+        if (\Axiom\Rivescript\Support\Runtime::startsWith($this->source, '//')) {
             $this->isInterrupted = true;
-        } elseif (starts_with($this->source, '#')) {
-            log_warning('Using the # symbol for comments is deprecated');
+        } elseif (\Axiom\Rivescript\Support\Runtime::startsWith($this->source, '#')) {
+            \Axiom\Rivescript\Support\Runtime::logWarning('Using the # symbol for comments is deprecated');
             $this->isInterrupted = true;
-        } elseif (starts_with($this->source, '/*')) {
-            if (ends_with($this->source, '*/')) {
+        } elseif (\Axiom\Rivescript\Support\Runtime::startsWith($this->source, '/*')) {
+            if (\Axiom\Rivescript\Support\Runtime::endsWith($this->source, '*/')) {
                 return;
             }
             $this->isComment = true;
-        } elseif (ends_with($this->source, '*/')) {
+        } elseif (\Axiom\Rivescript\Support\Runtime::endsWith($this->source, '*/')) {
             $this->isComment = false;
         }
     }
@@ -235,7 +235,7 @@ class Node
      */
     public function checkSyntax(): string
     {
-        if (starts_with($this->source, '!')) {
+        if (\Axiom\Rivescript\Support\Runtime::startsWith($this->source, '!')) {
             # ! Definition
             #   - Must be formatted like this:
             #     ! type name = value
@@ -246,7 +246,7 @@ class Node
             if ($this->matchesPattern("/^.+(?:\s+.+|)\s*=\s*.+?$/", $this->source) === false) {
                 return "Invalid format for !Definition line: must be '! type name = value' OR '! type = value'";
             }
-        } elseif (starts_with($this->source, '>')) {
+        } elseif (\Axiom\Rivescript\Support\Runtime::startsWith($this->source, '>')) {
             # > Label
             #   - The "begin" label must have only one argument ("begin")
             #   - "topic" labels must be lowercase but can inherit other topics ([A-Za-z0-9_\s])
@@ -261,8 +261,8 @@ class Node
                 && $this->matchesPattern("/[^a-z0-9_\-\s]/", $this->value) === true) {
                 return "Objects can only contain numbers and lowercase letters!";
             }
-        } elseif (starts_with($this->source, '+') || starts_with($this->source, '%')
-            || starts_with($this->source, '@')) {
+        } elseif (\Axiom\Rivescript\Support\Runtime::startsWith($this->source, '+') || \Axiom\Rivescript\Support\Runtime::startsWith($this->source, '%')
+            || \Axiom\Rivescript\Support\Runtime::startsWith($this->source, '@')) {
             # + Trigger, % Previous, @ Redirect
             #   This one is strict. The triggers are to be run through Perl's regular expression
             #   engine. Therefore, it should be acceptable by the regexp engine.
@@ -326,11 +326,11 @@ class Node
             if ($chevron) {
                 return "Unmatched " . ($chevron > 0 ? "left" : "right") . " angled bracket <>";
             }
-        } elseif (starts_with($this->source, '-') || starts_with($this->source, '^')
-            || starts_with($this->source, '/')) {
+        } elseif (\Axiom\Rivescript\Support\Runtime::startsWith($this->source, '-') || \Axiom\Rivescript\Support\Runtime::startsWith($this->source, '^')
+            || \Axiom\Rivescript\Support\Runtime::startsWith($this->source, '/')) {
             # - Trigger, ^ Continue, / Comment
             # These commands take verbatim arguments, so their syntax is loose.
-        } elseif (starts_with($this->source, '*') === true && $this->isComment() === false) {
+        } elseif (\Axiom\Rivescript\Support\Runtime::startsWith($this->source, '*') === true && $this->isComment() === false) {
             # * Condition
             #   Syntax for a conditional is as follows:
             #   * value symbol value => response

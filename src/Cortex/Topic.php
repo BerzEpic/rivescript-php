@@ -117,6 +117,8 @@ class Topic
     protected function determineTypeCount(Collection $triggers): Collection
     {
         return $triggers->each(function ($data, $trigger) use ($triggers) {
+            // MAXBOT_WEIGHTED_TRIGGERS: weight outranks type and word count.
+            $data['order'] = ($data['order'] ?? 0) + ((int) ($data['weight'] ?? 0)) * 100000000;
             if (isset($data['type'])) {
                 switch ($data['type']) {
                     case 'atomic':

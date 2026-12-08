@@ -51,7 +51,7 @@ class VariableArray implements Command
 
                 $value = explode(strpos($value, '|') ? '|' : ' ', $value);
 
-                synapse()->memory->arrays()->put($key, $value);
+                \Axiom\Rivescript\Support\Runtime::synapse()->memory->arrays()->put($key, $value);
             }
         }
     }

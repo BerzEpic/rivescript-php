@@ -61,7 +61,7 @@ class Topic extends Tag
             [$fullTag, $topic] = $this->getMatches($source)[0];
 
             $source = str_replace($fullTag, '', $source);
-            synapse()->memory->shortTerm()->put("topic", $topic);
+            \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->put("topic", $topic);
         }
 
         return $source;

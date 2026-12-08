@@ -59,10 +59,10 @@ class Person extends Tag
 
         if ($this->hasMatches($source)) {
             $matches = $this->getMatches($source);
-            $wildcards = synapse()->memory->shortTerm()->get("wildcards");
+            $wildcards = \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get("wildcards");
 
-            $patterns = synapse()->memory->person()->keys()->all();
-            $replacements = synapse()->memory->person()->values()->all();
+            $patterns = \Axiom\Rivescript\Support\Runtime::synapse()->memory->person()->keys()->all();
+            $replacements = \Axiom\Rivescript\Support\Runtime::synapse()->memory->person()->values()->all();
 
             $sub = "";
 
@@ -87,7 +87,7 @@ class Person extends Tag
                         $source = str_replace($match[0], $sub, $source);
                     }
                 } elseif ($match[1] === '{') {
-                    $replacement = synapse()->memory->person()->get($match[3]) ?? "undefined";
+                    $replacement = \Axiom\Rivescript\Support\Runtime::synapse()->memory->person()->get($match[3]) ?? "undefined";
                     $source = str_replace($match[0], $replacement, $source);
                 }
             }

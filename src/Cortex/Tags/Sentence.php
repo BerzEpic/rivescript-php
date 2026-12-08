@@ -59,7 +59,7 @@ class Sentence extends Tag
 
         if ($this->hasMatches($source)) {
             $matches = $this->getMatches($source)[0];
-            $wildcards = synapse()->memory->shortTerm()->get("wildcards");
+            $wildcards = \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get("wildcards");
 
             if ($matches[0] === '<sentence>' && is_array($wildcards) === true && count($wildcards) > 0) {
                 $sub = $wildcards[0];

@@ -61,7 +61,7 @@ class Get extends Tag
             $matches = $this->getMatches($source);
 
             foreach ($matches as $match) {
-                $userData = synapse()->memory->user($input->user())->get($match[1]) ?? "undefined";
+                $userData = \Axiom\Rivescript\Support\Runtime::synapse()->memory->user($input->user())->get($match[1]) ?? "undefined";
                 $source = str_replace($match[0], $userData, $source);
             }
         }

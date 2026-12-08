@@ -27,14 +27,11 @@
   },
   "repositories": [
     {
-      "type": "git",
-      "url": "git@gitlab.com:zeng.tw/axiom-collections.git"
+      "type": "vcs",
+      "url": "https://github.com/BerzEpic/collections"
     }
   ],
   "autoload": {
-    "files": [
-      "src\\helpers.php"
-    ],
     "psr-4": {
       "Axiom\\Rivescript\\": "src/"
     }
@@ -48,7 +45,7 @@
     "php": ">=8",
     "symfony/console": "^6",
     "symfony/finder": "^6",
-    "axiom/collections": "dev-main"
+    "axiom/collections": "^1.0"
   },
   "require-dev": {
     "squizlabs/php_codesniffer": "*",

@@ -49,7 +49,7 @@ class VariableGlobal implements Command
                 $key = trim($key);
                 $value = trim($value);
 
-                synapse()->memory->global()->put($key, $value);
+                \Axiom\Rivescript\Support\Runtime::synapse()->memory->global()->put($key, $value);
             }
         }
     }

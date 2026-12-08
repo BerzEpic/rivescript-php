@@ -59,7 +59,7 @@ class Lowercase extends Tag
 
         if ($this->hasMatches($source)) {
             $matches = $this->getMatches($source)[0];
-            $wildcards = synapse()->memory->shortTerm()->get("wildcards");
+            $wildcards = \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get("wildcards");
 
             foreach ($matches as $match) {
                 if ($matches[0] === '<lowercase>' && is_array($wildcards) === true && count($wildcards) > 0) {

@@ -64,7 +64,7 @@ class VariableLocal implements Command
                         $value = $default;
                     }
 
-                    synapse()->memory->local()->put($key, $value);
+                    \Axiom\Rivescript\Support\Runtime::synapse()->memory->local()->put($key, $value);
                 }
             }
         }

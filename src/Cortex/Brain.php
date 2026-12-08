@@ -70,7 +70,7 @@ class Brain
      */
     public function teach($stream): void
     {
-        $commands = synapse()->commands;
+        $commands = \Axiom\Rivescript\Support\Runtime::synapse()->commands;
 
         if (is_resource($stream)) {
             $lineNumber = 0;
@@ -108,10 +108,10 @@ class Brain
      *
      * @return mixed|null
      */
-    public function topic(string $name = null)
+    public function topic(?string $name = null)
     {
         if (is_null($name)) {
-            $name = synapse()->memory->shortTerm()->get('topic') ?: 'random';
+            $name = \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get('topic') ?: 'random';
         }
 
         if (!isset($this->topics[$name])) {

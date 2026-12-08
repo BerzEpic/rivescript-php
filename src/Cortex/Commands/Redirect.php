@@ -40,13 +40,13 @@ class Redirect implements Command
     public function parse(Node $node): void
     {
         if ($node->command() === '@') {
-            $topic = synapse()->memory->shortTerm()->get('topic') ?: 'random';
-            $key = synapse()->memory->shortTerm()->get('trigger');
-            $trigger = synapse()->brain->topic($topic)->triggers()->get($key);
+            $topic = \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get('topic') ?: 'random';
+            $key = \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get('trigger');
+            $trigger = \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic($topic)->triggers()->get($key);
 
             $trigger['redirect'] = $node->value();
 
-            synapse()->brain->topic($topic)->triggers()->put($key, $trigger);
+            \Axiom\Rivescript\Support\Runtime::synapse()->brain->topic($topic)->triggers()->put($key, $trigger);
         }
     }
 }

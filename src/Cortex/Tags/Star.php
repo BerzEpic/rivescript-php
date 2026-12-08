@@ -59,7 +59,7 @@ class Star extends Tag
 
         if ($this->hasMatches($source)) {
             $matches = $this->getMatches($source);
-            $wildcards = synapse()->memory->shortTerm()->get("wildcards");
+            $wildcards = \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->get("wildcards");
 
             foreach ($matches as $match) {
                 $index = (empty($match[1]) ? 0 : $match[1] - 1);

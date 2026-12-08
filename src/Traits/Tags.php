@@ -36,11 +36,11 @@ trait Tags
     protected function parseTags(string $source): string
     {
 
-        $tags = synapse()->memory->tags();
+        $tags = \Axiom\Rivescript\Support\Runtime::synapse()->memory->tags();
         $source = $this->escapeUnknownTags($source);
 
         foreach ($tags as $tag) {
-            $source = $tag->parse($source, synapse()->input);
+            $source = $tag->parse($source, \Axiom\Rivescript\Support\Runtime::synapse()->input);
         }
 
         $source = str_replace(["&#60;", "&#62;"], ["<", ">"], $source);
@@ -60,7 +60,7 @@ trait Tags
     public function escapeUnknownTags(string $source): string
     {
 
-        $knownTags = synapse()->memory->tags()->keys()->all();
+        $knownTags = \Axiom\Rivescript\Support\Runtime::synapse()->memory->tags()->keys()->all();
 
         $pattern = '/<(\S*?)*>.*?<\/\1>/s';
 

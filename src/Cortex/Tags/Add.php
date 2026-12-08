@@ -59,11 +59,11 @@ class Add extends Tag
 
         if ($this->hasMatches($source)) {
             $matches = $this->getMatches($source)[0];
-            $userData = synapse()->memory->user($input->user())->get($matches[1]) ?? '0';
+            $userData = \Axiom\Rivescript\Support\Runtime::synapse()->memory->user($input->user())->get($matches[1]) ?? '0';
 
             $userData += $matches[2];
 
-            synapse()->memory->user($input->user())->put($matches[1], $userData);
+            \Axiom\Rivescript\Support\Runtime::synapse()->memory->user($input->user())->put($matches[1], $userData);
             $source = str_replace($matches[0], '', $source);
         }
 

@@ -160,4 +160,4 @@ $synapse->brain = new Axiom\Rivescript\Cortex\Brain();
 |
 */
 
-include 'helpers.php';
+// Do not register global helpers inside WordPress.

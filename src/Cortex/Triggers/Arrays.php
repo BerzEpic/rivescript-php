@@ -46,7 +46,7 @@ class Arrays extends Trigger
             $array_names = $array_names[1];
 
             foreach ($array_names as $array_name) {
-                if ($array = synapse()->memory->arrays()->get($array_name)) {
+                if ($array = \Axiom\Rivescript\Support\Runtime::synapse()->memory->arrays()->get($array_name)) {
                     array_walk($array, 'preg_quote');
                     $array_str = implode('|', $array);
 
@@ -61,7 +61,7 @@ class Arrays extends Trigger
                 if ($wildcards) {
                     $wildcards = Collection::make($wildcards)->flatten()->all();
 
-                    synapse()->memory->shortTerm()->put('wildcards', $wildcards);
+                    \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->put('wildcards', $wildcards);
                 }
 
                 return true;

@@ -51,16 +51,16 @@ class Topic implements Command
             }
 
             if ($type === 'topic' || $type === "begin") {
-                if (!synapse()->brain->topic($topic)) {
-                    synapse()->brain->createTopic($topic);
+                if (!\Axiom\Rivescript\Support\Runtime::synapse()->brain->topic($topic)) {
+                    \Axiom\Rivescript\Support\Runtime::synapse()->brain->createTopic($topic);
                 }
 
-                synapse()->memory->shortTerm()->put('topic', $topic);
+                \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->put('topic', $topic);
             }
         }
 
         if ($node->command() === '<' && ($node->value() === "topic" || $node->value() === "begin")) {
-            synapse()->memory->shortTerm()->remove('topic');
+            \Axiom\Rivescript\Support\Runtime::synapse()->memory->shortTerm()->remove('topic');
         }
     }
 }

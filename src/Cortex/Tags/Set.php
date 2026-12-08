@@ -67,7 +67,7 @@ class Set extends Tag
                 $key = $match[1];
                 $value = $match[2];
 
-                synapse()->memory->user($input->user())->put($key, $value);
+                \Axiom\Rivescript\Support\Runtime::synapse()->memory->user($input->user())->put($key, $value);
                 $source = str_replace("<set {$key}={$value}>", '', $source);
             }
 

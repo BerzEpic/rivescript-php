@@ -54,7 +54,7 @@ class Variable implements Command
                 $key = trim($key);
                 $value = trim($value);
 
-                synapse()->memory->variables()->put($key, $value);
+                \Axiom\Rivescript\Support\Runtime::synapse()->memory->variables()->put($key, $value);
             }
         }
     }
