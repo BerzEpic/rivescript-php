@@ -42,10 +42,12 @@
     }
   },
   "require": {
-    "php": ">=8",
-    "symfony/console": "^6",
-    "symfony/finder": "^6",
+    "php": ">=7.4",
     "axiom/collections": "^1.0"
+  },
+  "suggest": {
+    "symfony/console": "Needed only for the bundled `rivescript` command-line chat tool (src/Console), which Maxbot does not ship (^5.4 || ^6)",
+    "symfony/finder": "Needed only for the bundled `rivescript` command-line chat tool (^5.4 || ^6)"
   },
   "require-dev": {
     "squizlabs/php_codesniffer": "*",
