@@ -7,20 +7,17 @@ final class Runtime {
   public static function startsWith(string $haystack, string $needle): bool { return Str::startsWith($haystack, $needle); }
   public static function endsWith(string $haystack, string $needle): bool { return Str::endsWith($haystack, $needle); }
   public static function removeWhitespace(string $value): string { return Str::removeWhitespace($value); }
-  // Upstream wrote Monolog files inside the plugin. Maxbot routes parser diagnostics
-  // through WhatsappLogger so the diagnostics, production and debug opt-ins apply.
-  // Returns true only when the entry was recorded; logging never breaks parsing.
-  private const LOGGER = '\\Maxbot\\Addons\\Whatsapp\\Logger\\WhatsappLogger';
-  public static function warning(string $message, array $context = []): bool {
-    $logger = self::LOGGER;
-    if (!class_exists($logger) || !method_exists($logger, 'is_enabled') || !$logger::is_enabled()) { return false; }
-    $logger::warning($message, $context, $logger::TYPE_PARSER);
-    return true;
-  }
-  public static function debug(string $message, array $context = []): bool {
-    $logger = self::LOGGER;
-    if (!class_exists($logger) || !method_exists($logger, 'is_debug_enabled') || !$logger::is_debug_enabled()) { return false; }
-    $logger::log($logger::TYPE_PARSER, 'debug', $message, $context);
+  // Upstream wrote Monolog files inside the plugin. Maxbot hands parser diagnostics to
+  // the running channel's flow log: FlowRunner::engine() sets the sink for the request.
+  // Returns true only when a sink took the entry; logging never breaks parsing.
+  /** @var callable|null function( string $level, string $message, array $context ): void */
+  private static $sink = null;
+  public static function setLogSink(?callable $sink): void { self::$sink = $sink; }
+  public static function warning(string $message, array $context = []): bool { return self::emit('info', $message, $context); }
+  public static function debug(string $message, array $context = []): bool { return self::emit('debug', $message, $context); }
+  private static function emit(string $level, string $message, array $context): bool {
+    if (null === self::$sink) { return false; }
+    try { call_user_func(self::$sink, $level, $message, $context); } catch (\Throwable $error) { return false; }
     return true;
   }
   public static function logWarning(string $message, array $context = []): bool { return self::warning($message, $context); }
